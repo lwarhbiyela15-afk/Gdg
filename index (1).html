@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>Owen the Gooner — 30 Day Challenge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101522;color:#f3f6fc;font:15px/1.5 system-ui,sans-serif}header{background:linear-gradient(135deg,#243653,#172033);padding:28px 18px}.wrap{max-width:760px;margin:auto;padding:16px}.k{color:#a8d977;font-weight:800;letter-spacing:2px;font-size:11px}h1{font-size:clamp(27px,7vw,40px);line-height:1.1;margin:8px 0}.muted,small{color:#aab6ca}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat,.panel{background:#192235;border:1px solid #2b3850;border-radius:13px;padding:13px}.stat strong{display:block;font-size:21px}.stat small{font-size:11px}.bar{height:9px;background:#0d1421;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#a8d977}.panel{margin:14px 0}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.days button,button{background:#25334c;color:#f3f6fc;border:1px solid #3a4b68;border-radius:8px;padding:9px;cursor:pointer}.days button{font-size:12px;padding:8px 2px}.days .active{outline:2px solid #91b8ff}.days .done{background:#29402d;border-color:#668d55}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tag{font-size:11px;color:#91b8ff;border:1px solid #3a4b68;border-radius:20px;padding:3px 8px}.task{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #2b3850}.task:last-child{border:0}input{accent-color:#a8d977;width:19px;height:19px} .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button:disabled{opacity:.4}li{margin:5px 0}footer{text-align:center;color:#aab6ca;font-size:12px;padding:20px}@media(max-width:420px){.wrap{padding:12px}.stat{padding:9px}.stat strong{font-size:18px}}
+</style></head><body>
+<header><div class="wrap"><div class="k">THE PERSONAL CHALLENGE</div><h1>OWEN THE GOONER<br>30-DAY MOVEMENT CHALLENGE</h1><div class="muted">Thirty days of building a consistent movement habit. Go at your own pace, recover properly, and focus on showing up.</div><div class="stats"><div class="stat"><small>SELECTED DAY</small><strong id="sel">1 / 30</strong></div><div class="stat"><small>DAYS DONE</small><strong id="done">0</strong></div><div class="stat"><small>PROGRESS</small><strong id="pct">0%</strong></div></div><div class="bar"><i id="bar"></i></div></div></header>
+<main class="wrap"><section class="panel"><div class="top"><b>30-day calendar</b><button id="reset">Reset progress</button></div><div class="muted">Choose a day to view its activity.</div><div class="days" id="days"></div></section>
+<section class="panel"><div class="top"><div><span class="tag" id="week">WEEK 1</span><h2 id="title">Day 1 — Easy start</h2><div class="muted" id="desc"></div></div><span class="tag" id="kind">MOVE</span></div><div id="tasks"></div><div class="actions"><button id="mark">Mark day complete</button><button id="prev">Previous</button><button id="next">Next</button></div><p class="muted" id="status" aria-live="polite"></p></section>
+<section class="panel"><b>Keep it sensible</b><ul class="muted"><li>Warm up gently and finish with an easy cool-down.</li><li>Use comfortable variations and take breaks whenever needed.</li><li>Rest or choose gentle mobility if tired. Do not push through pain, dizziness or feeling unwell.</li><li>This is a general activity challenge, not a personalised training or medical plan.</li></ul></section></main><footer>OWEN THE GOONER · Progress is saved on this device.</footer>
+<script>
+const plan=[
+["Easy start","Keep everything comfortable.","Move",["5-minute easy walk or march","Gentle shoulder, hip and ankle mobility","Easy stretch and breathing"]],
+["Build the habit","Move at a pace where you can talk comfortably.","Move",["8-minute comfortable walk","2 rounds of 6 chair sit-to-stands","Gentle stretches"]],
+["Mobility day","Keep the pace light and relaxed.","Recovery",["5-minute easy walk","Gentle full-body mobility","Relaxed breathing"]],
+["Steady movement","Choose an activity you enjoy.","Move",["10-minute comfortable walk, dance or cycle","2 rounds of 6 wall push-ups","Gentle cool-down"]],
+["Balance and control","Move slowly and use support if needed.","Move",["Easy warm-up","2 rounds of 15-second supported balance per side","2 rounds of 6 supported calf raises"]],
+["Choose your fun","Pick an enjoyable activity.","Move",["10–15 minutes of comfortable movement","Gentle stretch"]],
+["Rest and reset","Recovery is part of the challenge.","Rest",["Rest, or take a relaxed short walk if you feel like it"]],
+["Fresh week","Start at a comfortable pace.","Move",["10-minute walk","2 rounds of 8 chair sit-to-stands","Gentle mobility"]],
+["Upper-body basics","Use a wall for push-ups; move with control.","Move",["Easy warm-up","2 rounds of 6–8 wall push-ups","2 rounds of 8 shoulder-blade squeezes"]],
+["Mobility day","Do not force any stretch.","Recovery",["5–10 minutes of gentle mobility","Optional relaxed walk"]],
+["Legs and balance","Use a chair or wall for support.","Move",["Easy warm-up","2 rounds of 8 chair sit-to-stands","2 rounds of 8 supported calf raises"]],
+["Enjoyable cardio","Keep the effort moderate.","Move",["12–15 minutes of walking, cycling or dancing","Easy cool-down"]],
+["Core control","Focus on steady breathing.","Move",["Easy warm-up","2 rounds of 6 bird-dogs per side","Gentle cool-down"]],
+["Rest and reset","Take a recovery day.","Rest",["Rest or gentle mobility if it feels good"]],
+["Halfway check-in","Notice consistency, not appearance or numbers.","Move",["12-minute comfortable walk","2 rounds of 8 wall push-ups","Gentle stretch"]],
+["Pick your activity","Choose something you enjoy.","Move",["15 minutes of comfortable recreational movement","Easy cool-down"]],
+["Mobility day","Give yourself an easier day.","Recovery",["Gentle shoulder, hip and ankle mobility","Optional easy walk"]],
+["Full-body basics","Take breaks between movements.","Move",["2 rounds of 8 chair sit-to-stands","2 rounds of 6 wall push-ups","2 rounds of 6 bird-dogs per side"]],
+["Steady movement","Keep a conversational pace.","Move",["15-minute walk, cycle or dance","Gentle cool-down"]],
+["Balance day","Keep stable support nearby.","Move",["2 rounds of 15-second supported balance per side","2 rounds of 8 supported calf raises","Gentle mobility"]],
+["Rest and reset","Rest supports consistency.","Rest",["Rest or optional gentle stretching"]],
+["Choose your favourite","Repeat an activity you have enjoyed.","Move",["15 minutes of enjoyable comfortable movement","Easy cool-down"]],
+["Gentle strength","Use easy variations.","Move",["2 rounds of 8 chair sit-to-stands","2 rounds of 8 wall push-ups","2 rounds of 8 standing calf raises"]],
+["Mobility day","Keep movements smooth and comfortable.","Recovery",["10 minutes of gentle mobility"]],
+["Comfortable cardio","No need to chase speed or distance.","Move",["15–20 minutes of comfortable walking, cycling or dancing"]],
+["Core and balance","Use support and stop if uncomfortable.","Move",["2 rounds of 6 bird-dogs per side","2 rounds of 15-second supported balance per side","Gentle cool-down"]],
+["Rest and reset","Take the day to recover.","Rest",["Rest or optional relaxed walk"]],
+["Your choice day","Pick a safe activity that suits your energy.","Move",["15–20 minutes of enjoyable movement","Gentle cool-down"]],
+["Repeat and reflect","Choose familiar movements.","Move",["2 rounds of comfortable chair sit-to-stands","2 rounds of comfortable wall push-ups","Easy walk or mobility"]],
+["Finish line","Celebrate completing a month of showing up.","Celebrate",["Choose a comfortable activity you enjoy","Reflect on what felt sustainable"]]
+];
+let day=1,done=JSON.parse(localStorage.getItem("owenDone")||"[]"),ticks=JSON.parse(localStorage.getItem("owenTicks")||"{}");
+const $=id=>document.getElementById(id);
+function render(){ $("days").innerHTML="";for(let n=1;n<=30;n++){let b=document.createElement("button");b.textContent=(done.includes(n)?"✓ ":"")+n;b.className=(day===n?"active ":"")+(done.includes(n)?"done":"");b.onclick=()=>{day=n;render()};$("days").append(b)}
+let d=plan[day-1];$("sel").textContent=day+" / 30";$("done").textContent=done.length;$("pct").textContent=Math.round(done.length/30*100)+"%";$("bar").style.width=done.length/30*100+"%";$("week").textContent="WEEK "+Math.ceil(day/7);$("title").textContent="Day "+day+" — "+d[0];$("desc").textContent=d[1];$("kind").textContent=d[2].toUpperCase();
+$("tasks").innerHTML=d[3].map((t,i)=>`<label class="task"><input type="checkbox" data-i="${i}" ${ticks[day+"-"+i]?"checked":""}><span>${t}<br><small>Only complete if comfortable.</small></span></label>`).join("");
+$("mark").textContent=done.includes(day)?"Mark day incomplete":"Mark day complete";$("status").textContent=done.includes(day)?"This day is marked complete. You can change it anytime.":"Tick activities as you complete them, then mark the day complete if appropriate.";$("prev").disabled=day===1;$("next").disabled=day===30}
+$("tasks").addEventListener("change",e=>{if(e.target.matches("input")){ticks[day+"-"+e.target.dataset.i]=e.target.checked;localStorage.setItem("owenTicks",JSON.stringify(ticks))}});
+$("mark").onclick=()=>{done=done.includes(day)?done.filter(x=>x!==day):[...done,day];localStorage.setItem("owenDone",JSON.stringify(done));render()};$("prev").onclick=()=>{day--;render()};$("next").onclick=()=>{day++;render()};
+$("reset").onclick=()=>{if(confirm("Reset all progress on this device?")){done=[];ticks={};localStorage.removeItem("owenDone");localStorage.removeItem("owenTicks");render()}};render();
+</script></body></html>
